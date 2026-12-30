@@ -1,0 +1,25 @@
+﻿<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Ever After Wedding Planner | View-only demo</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f5ef;color:#31493a;font:16px system-ui;margin:0}main{max-width:1190px;padding:clamp(12px,3vw,34px);margin:auto}header,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}header{padding-bottom:16px;border-bottom:1px solid #d8d3c5}h1{font:normal clamp(22px,4vw,36px) Georgia;margin:0}small{font-weight:600;color:#785d36;letter-spacing:2px;text-transform:uppercase;font-size:11px}p{color:#586358;line-height:1.5}button,select,a{color:inherit;background:white;font:inherit;padding:11px 15px;border:1px solid #d8d3c5;border-radius:26px;cursor:pointer}select{flex:1;min-width:0;max-width:100%}button:last-child{background:#31493a;color:#fff}button:hover{outline:2px solid #a39167}figure{margin:20px auto;text-align:center}img{display:block;margin:auto;max-width:100%;max-height:74vh;box-shadow:0 6px 24px #30281918;border-radius:14px}a{display:inline-block;font-size:14px;text-decoration:none;margin-top:16px}footer{text-align:center;font-size:14px;color:#596459}@media(max-width:640px){select{order:-1;flex-basis:100%}main{padding:18px 12px}p{font-size:14px}img{max-height:none}}
+</style><main><header><h1>Ever After Wedding Planner</h1><small>View-only demo</small></header>
+<p>Browse 18 screenshots from a sample wedding. Use the menu or arrows to explore. The planner controls in these images are for viewing only.</p>
+<nav aria-label="Preview pages"><button id="prev">← Previous</button><select aria-label="Choose a planner screen"></select><button id="next">Next →</button></nav>
+<figure><img alt=""><a target="_blank" rel="noopener">View full size ↗</a></figure>
+<footer>The editable planner and offline copy are included with your Etsy purchase.</footer></main>
+<script>
+const pages=['Dashboard','Wedding Vision','Inspiration','Checklist','Budget','Calendar','Vendors','Finances','Guest List','Seating Chart','Wedding Party','Invitations & RSVP','Attire & Beauty','Ceremony','Reception','Notes & Journal','Documents','Settings']
+const menu=document.querySelector('select'),image=document.querySelector('img'),link=document.querySelector('a')
+pages.forEach((title,i)=>menu.add(new Option((i+1)+' / 18   ·   '+title,i)))
+function show(i){
+ menu.selectedIndex=(i+pages.length)%pages.length
+ const name=pages[menu.selectedIndex]
+ image.alt=name+' screenshot of Ever After'
+ image.src=link.href='./'+name.toLowerCase().replace(/[^a-z]+/g,'-')+'.png'
+}
+menu.onchange=()=>show(menu.selectedIndex)
+document.querySelector('#prev').onclick=()=>show(menu.selectedIndex-1)
+document.querySelector('#next').onclick=()=>show(menu.selectedIndex+1)
+onkeydown=e=>{if(e.target!==menu&&['ArrowLeft','ArrowRight'].includes(e.key))show(menu.selectedIndex+(e.key==='ArrowRight'?1:-1))}
+show(0)
+</script></html>
