@@ -1,0 +1,11 @@
+﻿node_modules
+dist
+.test-online
+.env*
+*.zip
+test.html
+frame.html
+index.html
+*.ps1
+.firebase
+*.log

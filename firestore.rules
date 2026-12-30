@@ -1,0 +1,29 @@
+﻿rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function owner(uid) {
+   return request.auth != null && request.auth.uid == uid;
+  }
+  match /plans/{uid} {
+   function validHead() {
+    let v = request.resource.data;
+    return v.keys().hasOnly(['version','count']) && v.version is int &&
+     v.count is int && v.count > 0 && v.count <= 16;
+   }
+   allow get: if owner(uid);
+   allow create: if owner(uid) && validHead() && request.resource.data.version == 1;
+   allow update: if owner(uid) && validHead() && request.resource.data.version == resource.data.version + 1;
+   match /parts/{part} {
+    function validPart() {
+     let v = request.resource.data;
+     return v.keys().hasOnly(['version','data']) && v.data is bytes &&
+      v.data.size() <= 512000 && v.version is int &&
+      v.version == getAfter(/databases/$(database)/documents/plans/$(uid)).data.version;
+    }
+    allow get: if owner(uid);
+    allow create, update: if owner(uid) && part.matches('^([0-9]|1[0-5])$') && validPart();
+    allow delete: if owner(uid);
+   }
+  }
+ }
+}

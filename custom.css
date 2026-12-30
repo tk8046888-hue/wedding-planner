@@ -1,0 +1,37 @@
+﻿body{background:var(--paper)}
+.brand img,#brandForm~div img,#brandForm~div>svg{width:46px;height:46px;object-fit:contain;color:var(--gold);flex:none}
+.brand div{min-width:0}
+.theme span{width:20px;height:20px;border-radius:50%}
+.theme[aria-pressed=true]{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.quick svg,section h2 svg,.link{color:var(--gold)}
+h1,h2,h3,.stats div:last-child{color:var(--green)}
+.primary:hover,.cal .active{background:var(--green);filter:brightness(1.12)}
+.ring{background:conic-gradient(var(--accent) var(--p),#edece3 0)}
+#brandForm~div{max-width:100%}
+#brandForm~div button{min-height:40px}
+.danger{color:#923c36}
+aside small{margin-left:12px}
+.brand small{margin-left:0}
+
+.mode{display:inline-flex;gap:4px;padding:4px;background:var(--paper);border-radius:24px;margin:18px 0 6px}
+.mode button{border-radius:22px;padding:10px 20px}
+.mode [aria-pressed=true]{background:var(--green);color:white}
+body.dark{color-scheme:dark;color:#f4f2ec;--line:#454a49;--surface:#242829;--lift:#33393a;--tint:color-mix(in srgb,var(--accent),white 45%);background:#171a1b}
+.dark :is(section,dialog,aside,.quick button,.pill,.ring div){background:var(--surface)}
+.dark :is(h1,h2,h3,.stats div:last-child,.link,section h2 svg,.quick svg,.brand svg,a){color:var(--tint)}
+.dark :is(.label,small,.muted,p,.row span){color:#c6c7c2}
+.dark aside button{color:#eceee9}
+.dark :is(.mode,.cal button,.track,.tag){background:var(--lift)}
+.dark :is(input,textarea,select){background:#181c1e;border-color:#606766}
+.dark input::placeholder,.dark textarea::placeholder{color:#bcbfbd}
+.dark button:hover:not(.avatar,.edit,.changePhoto){background:#424949}
+.dark :is(aside .active,.primary,.cal .active,.mode [aria-pressed=true]){background:var(--tint);color:#171a1b;filter:none}
+.dark :is(aside .active,.primary,.cal .active,.mode [aria-pressed=true]):hover{color:white}
+.dark .theme[aria-pressed=true]{border-color:var(--tint);box-shadow:0 0 0 1px var(--tint)}
+.dark .theme span{border:1px solid #ffffff70}
+.dark .ring{background:conic-gradient(var(--accent) var(--p),var(--line) 0)}
+.dark .danger,.dark .tag[style*="#984738"]{color:#ffafa9!important}
+.dark .tag{color:#e6e2db!important}
+.dark .dot:after{border-color:#171a1b}
+.dark .avatar{box-shadow:0 0 0 2px #171a1b,0 0 0 3px var(--tint)}
+.row .rating{color:#784f10;background:#f6ead2;font-weight:600}.dark .row .rating{background:#544125;color:#ffe0a1!important}

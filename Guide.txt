@@ -1,0 +1,21 @@
+﻿EVER AFTER  /  Wedding Planner
+
+Extract the ZIP and keep index.html in one permanent folder. Open it in Edge or Chrome in a regular window. On phones use a browser supporting local HTML and storage. File previews may not run the app. Try saving and reopening first.
+
+Explore the sample wedding. Settings > Delete all data removes all entries. Enter your names, date, local ceremony time, venue, currency, goals and photo. Currency changes the display only.
+
+Check off tasks to update progress. Use the bell for reminders. In Calendar select a date before adding events. Add each guest separately and use the same table name to seat guests together.
+
+Budget tracks wedding costs. Amount is the total commitment. Paid counts as spending on Date paid. Use separate entries for installments with different payment dates. Due dates create reminders for outstanding balances.
+
+Finances includes wedding payments automatically. Add income and other spending here. Change a paid Bill to Expense and enter the payment date. Remaining balance is monthly cash flow including transfers and borrowing. Safe to spend uses the lower of remaining balance and unused monthly spending limit, minus bills due through the month, floored at zero. Savings and debt accumulate through the selected month. Record starting savings in a prior month.
+
+Use one tab. Export a backup regularly in Settings and before moving files or switching browsers. Restore the JSON on another device. Backups contain unencrypted personal information. Keep them private. There is no cloud sync. Clearing browser data can erase plans. Use small attachments as browser space is limited and failed changes are discarded.
+
+License files cover Lucide icons and Great Vibes lettering.
+On the dashboard select Change photo or the round profile image. Choose an image, preview it and select Save photo. Restore original returns to the bundled wedding portrait.
+
+Settings > Edit names, date & goals updates the couple and wedding details. Clear date hides the countdown. Under Appearance, save a custom planner name, upload or remove the sidebar logo, restore the rings or select a theme. Export a backup before using Delete all data.
+Choose Light or Dark in Settings > Appearance. This choice is saved separately from your color theme.
+In Guest List, edit a guest to select a rating from 1 to 5 or choose Not rated to clear it. Guest CSV exports include ratings.
+On phones and tablets use the bottom shortcuts for Home, Checklist, Budget and Guests. Tap More or the top menu for all sections. In short landscape windows use the top menu.

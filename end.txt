@@ -1,0 +1,37 @@
+﻿function readFile(f){return new Promise((resolve,reject)=>{let r=new FileReader;r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})}
+function edit(k,i=-1){
+let settings=k==='Settings',x=settings?d.Settings:d[k][i]||{},newItem=!settings&&i<0
+modal.innerHTML='<form><div class=flex><h2>'+(settings?'Wedding settings':(newItem?'Add ':'Edit ')+fields[k].split(',')[0].toLowerCase())+'</h2><button type=button class=push onclick="modal.close()" aria-label=Close>×</button></div>'+fields[k].split(',').map((f,j)=>{
+let [key,type='text']=f.split(':'),v=esc(x[key]??(key==='Date'?(k==='Calendar'&&selected||day()):type==='number'?0:'')),required=(!j||type==='number'||key==='Date'||settings&&type!=='image'&&key!=='Wedding date'||key==='File'&&!x.File)?'required':'',attr='name="'+key+'" '+required
+if(type==='rating')return '<label>Guest rating<select name="Rating"><option value="">Not rated</option>'+[1,2,3,4,5].map(n=>`<option value="${n}" ${String(n)===v?'selected':''}>${'★'.repeat(n)} · ${n} of 5</option>`).join('')+'</select></label>'
+return '<label>'+key+(k==='Budget'&&key==='Date'?' paid':key==='Due'?' date':key==='Cover'?' photo':'')+(type.includes('|')?'<select '+attr+'>'+type.split('|').map(o=>'<option '+(o===v?'selected':'')+'>'+o+'</option>').join('')+'</select>':['image','file'].includes(type)?'<input type=file '+attr+(type==='image'?' accept="image/*"':'')+'>':'<input '+attr+' type='+type+' value="'+v+'" '+(type==='number'?'min=0 step=.01':'')+'>')+'</label>'
+}).join('')+'<label>Notes<textarea name=Notes>'+esc(x.Notes)+'</textarea></label><div class=flex>'+(!settings&&!newItem?'<button type=button id=del>Delete</button>':'')+'<button class=push type=button onclick="modal.close()">Cancel</button><button class=primary>Save</button></div></form>'
+if($('#del'))$('#del').onclick=()=>{if(confirm('Delete this entry?')){d[k].splice(i,1);modal.close();save()}}
+modal.querySelector('form').onsubmit=async e=>{
+e.preventDefault();let y={...x},form=e.target
+for(let [key,v] of new FormData(form)){
+if(v instanceof File){if(v.name){if(key==="Cover"){try{y[key]=await preparePhoto(v)}catch{alert("Choose a readable image.");return}continue}if(v.size>2500000)return alert('Choose a file under 2.5 MB.');y[key]=await readFile(v);if(key==='File')y.filename=v.name}}
+else y[key]=form.elements.namedItem(key).type==='number'?Number(v):v.trim()
+}
+if(!y[fields[k].split(',')[0]])return alert('Enter a name or title.')
+if(k==='Budget'&&y.Paid>y.Amount)return alert('Paid cannot exceed the total amount.')
+if(settings)d.Settings=y;else if(newItem)d[k].push(y);else d[k][i]=y
+modal.close();save()
+}
+modal.showModal();modal.scrollTop=0
+}
+function download(name,href){let a=document.createElement('a');a.href=href;a.download=name;a.click()}
+function downloadFile(i){let x=d.Documents[i];download(x.filename,x.File)}
+function output(name,data){let url=URL.createObjectURL(new Blob([data]));download(name,url);setTimeout(()=>URL.revokeObjectURL(url),3000)}
+function backup(){output('Ever-After-'+day()+'.json',JSON.stringify(d))}
+function csv(){let keys=['Guest','Rating','RSVP','Invitation','Group','Contact','Meal','Table','Thanks','Notes'];output('Guests.csv',[keys,...d['Guest List'].map(x=>keys.map(k=>x[k]||''))].map(r=>r.map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n'))}
+async function restore(f){if(!f)return;let old=d;try{let z=JSON.parse(await f.text());if(!z.Settings.Names||!Object.keys(fields).every(k=>k==='Settings'||Array.isArray(z[k])&&z[k].every(x=>x&&typeof x==='object'&&Object.keys(x).every(t=>[...fields[k].split(',').map(a=>a.split(':')[0]),'Notes','filename'].includes(t)))))throw Error()
+if(z.Documents.some(x=>x.File&&!/^data:/.test(x.File)))throw Error();if(confirm('Replace this planner with the backup?')){d=z;render();localStorage.setItem(key,JSON.stringify(d));previous=JSON.stringify(d)}}catch{d=old;render();alert('Could not restore. Check the backup and available browser space.')}}
+function resetPlan(){if(confirm('Permanently delete all planner entries, photos and personal settings from this browser? Cancel to export a backup first.')){d=blank();Object.assign(d.Settings,{Names:'Our Wedding','Wedding date':'',Venue:'To be decided',Budget:0,'Monthly limit':0,'Savings goal':0,'Opening debt':0});save();edit('Settings')}}
+render()
+</script></body></html>
+
+
+
+
+
